@@ -1,0 +1,65 @@
+erDiagram
+    USERS ||--o{ ORDERS : places
+    CATEGORIES ||--o{ GAMES : contains
+    GAMES ||--o{ ORDER_ITEMS : included_in
+    ORDERS ||--o{ ORDER_ITEMS : has
+    ORDERS ||--o{ PAYMENTS : paid_by
+
+    USERS {
+      bigint id PK
+      citext email UK
+      text password_hash
+      text full_name
+      boolean is_active
+      timestamptz created_at
+      timestamptz updated_at
+    }
+
+    CATEGORIES {
+      bigint id PK
+      text name
+      text slug UK
+      text description
+      timestamptz created_at
+      timestamptz updated_at
+    }
+
+    GAMES {
+      bigint id PK
+      text title
+      numeric price
+      text sku UK
+      bigint category_id FK
+      integer stock
+      text pegi_rating
+      timestamptz created_at
+      timestamptz updated_at
+    }
+
+    ORDERS {
+      bigint id PK
+      bigint user_id FK
+      text status
+      numeric total_amount
+      timestamptz created_at
+      timestamptz updated_at
+    }
+
+    ORDER_ITEMS {
+      bigint id PK
+      bigint order_id FK
+      bigint game_id FK
+      integer quantity
+      numeric unit_price
+      numeric line_total
+    }
+
+    PAYMENTS {
+      bigint id PK
+      bigint order_id FK
+      text method
+      text status
+      numeric amount
+      timestamptz paid_at
+      text reference
+    }
