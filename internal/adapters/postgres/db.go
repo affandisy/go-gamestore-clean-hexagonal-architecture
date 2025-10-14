@@ -4,6 +4,9 @@ import (
 	"context"
 	"database/sql"
 	"time"
+
+	// register postgres driver
+	_ "github.com/lib/pq"
 )
 
 type DB struct {
